@@ -5,7 +5,7 @@ class Datos extends Conectar{
     public function __construct(){
         //para que se ejecute la conexion
         $this->bd = parent::conectar();
-        parent::setNames();
+       
     }
 
     public function getDatos($sql,$params = []){
