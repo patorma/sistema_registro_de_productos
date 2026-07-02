@@ -4,8 +4,10 @@ require('config/datos.php');
 
 $registro = new Datos();
 $pdo = $registro->conectar();
-$monedas = $pdo->query("SELECT * FROM monedas")
-                ->fetchAll(PDO::FETCH_ASSOC)
+$monedas = $pdo->query("SELECT id_moneda,tipo_moneda FROM monedas")
+                ->fetchAll(PDO::FETCH_ASSOC);
+// $bodegas = $pdo->query("SELECT id_bodega,nombre_bodega FROM bodegas")
+//                 ->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
 <!DOCTYPE html>
@@ -22,7 +24,50 @@ $monedas = $pdo->query("SELECT * FROM monedas")
     </div>
        <form id="formProducto" class="insert" action="" method="post">
            <div id="resultado" class="resultado "></div>
-           
+           <label for="codigo_producto" class="form-label">Código</label>
+           <input type="text" name="codigo_producto2" class="codigo" id="codigo" maxlength="15">
+          <label for="nombre_producto" class="form-label-nombre">Nombre</label>
+          <input type="text" name="nombre_producto" class="nombre_producto" id="nombre_producto" maxlength="50">
+              <label for="bodega_id" class="bodega">Bodega</label>
+          <select name="bodega_id" id="bodega_id" class="select_bodega">
+            <option value=""></option>
+            <?php
+            $bodegas = $registro->getDatos("SELECT id_bodega,nombre_bodega FROM bodegas ");
+            foreach ($bodegas as $bodega) {
+              echo "<option value='{$bodega['id_bodega']}'>{$bodega['nombre_bodega']}</option>";
+            }
+            ?>
+          </select>
+         <label for="sucursal_id">Sucursal</label>
+          <select name="sucursal_id" id="sucursal_id">
+            <option value=""></option>
+          </select>
+             <label for="moneda_id">Moneda</label>
+          <select name="moneda_id" id="moneda_id">
+            <option value=""></option>
+            <?php
+            $monedas = $registro->getDatos("SELECT id_moneda,tipo_moneda FROM monedas");
+            foreach ($monedas as $moneda) {
+              echo "<option value='{$moneda['id_moneda']}'>{$moneda['tipo_moneda']}</option>";
+            }
+            ?>
+          </select>
+           <label for="precio">Precio</label>
+          <input type="text" name="precio" id="precio">
+            <label for="">Material del Producto</label>
+        <div id="materiales" class="materiales">
+          <input type="checkbox" name="materiales[]" id="" value="Plastico"> Plástico
+          <input type="checkbox" name="materiales[]" id="" value="Metal"> Metal
+          <input type="checkbox" name="materiales[]" id="" value="Madera"> Madera
+          <input type="checkbox" name="materiales[]" id="" value="Vidrio"> Vidrio
+          <input type="checkbox" name="materiales[]" id="" value="Textil"> Textil
+        </div>
+         <label for="descripcion" class="label-descripcion">Descripción</label>
+          <textarea name="descripcion" id="descripcion" class="input-descripcion" maxlength="1000"></textarea>
+          <button type="submit" class="btn-guardar">Guardar Producto</button>
        </form>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>  
+ <script src="js/validar.js"></script>    
+ <script src="js/sucursales.js"></script>
 </body>
 </html>
