@@ -1,4 +1,66 @@
 body{
     font-family: Arial,sans-serif;
     font-size: 16px;
+    background-color: #f8f9fa;
+
+  
+}
+
+.insert{
+     border: 1px solid #ccc;
+     box-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+     font-size: 16px;
+     height: 800px;
+  
+     width: 900px;
+ 
+     text-align: center;
+     margin-left: auto;
+     margin-right: auto;
+     display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+}
+
+.insert .h1 .titulo1 {
+  text-align: center;
+
+
+
+}
+.grupo{
+     display: flex;
+    flex-direction: column;
+}
+.grupo label {
+    margin-bottom: 8px;
+    margin-right: auto;
+}
+.grupo input,
+.grupo select{
+    padding: 10px;
+    font-size: 16px;
+}
+.materiales{
+       margin-left: 0px;
+       grid-column: 1 / 3;
+}
+.descripcion{
+    grid-column: 1 / 3;
+}
+
+.descripcion textarea{
+    width: 100%;
+    height: 50px;
+}
+
+.btn-guardar{
+   background: #1aab8a;
+   font-size: 16px;
+   color: white;
+   grid-column: 1 / 3;
+    text-align: center;
+       width: 300px;
+    padding: 12px;
+   
 }

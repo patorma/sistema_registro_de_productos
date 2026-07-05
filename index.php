@@ -19,16 +19,22 @@ $monedas = $pdo->query("SELECT id_moneda,tipo_moneda FROM monedas")
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <div class="h1">
-      <h1 class="titulo1">Formulario de producto</h1>
-    </div>
+    
        <form id="formProducto" class="insert" action="" method="post">
+        <div class="h1">
+          <h1 class="titulo1">Formulario de producto</h1>
+        </div>
            <div id="resultado" class="resultado "></div>
-           <label for="codigo_producto" class="form-label">Código</label>
-           <input type="text" name="codigo" class="codigo" id="codigo" maxlength="15">
-          <label for="nombre_producto" class="form-label-nombre">Nombre</label>
+           <div class="grupo">
+             <label for="codigo_producto" class="form-label">Código</label>
+             <input type="text" name="codigo" class="codigo" id="codigo" maxlength="15">
+           </div>
+           <div class="grupo">
+             <label for="nombre_producto" class="form-label-nombre">Nombre</label>
           <input type="text" name="nombre_producto" class="nombre_producto" id="nombre_producto" maxlength="50">
-              <label for="bodega_id" class="bodega">Bodega</label>
+           </div>
+         <div class="grupo">
+          <label for="bodega_id" class="bodega">Bodega</label>
           <select name="bodega_id" id="bodega_id" class="select_bodega">
             <option value=""></option>
             <?php
@@ -38,10 +44,14 @@ $monedas = $pdo->query("SELECT id_moneda,tipo_moneda FROM monedas")
             }
             ?>
           </select>
-         <label for="sucursal_id">Sucursal</label>
+         </div>
+          <div class="grupo">
+            <label for="sucursal_id">Sucursal</label>
           <select name="sucursal_id" id="sucursal_id">
             <option value=""></option>
           </select>
+          </div>
+           <div class="grupo">
              <label for="moneda_id">Moneda</label>
           <select name="moneda_id" id="moneda_id">
             <option value=""></option>
@@ -52,19 +62,27 @@ $monedas = $pdo->query("SELECT id_moneda,tipo_moneda FROM monedas")
             }
             ?>
           </select>
-           <label for="precio">Precio</label>
+           </div>
+           <div class="grupo">
+               <label for="precio">Precio</label>
           <input type="text" name="precio" id="precio">
-            <label for="">Material del Producto</label>
+           </div> 
+        
+      
         <div id="materiales" class="materiales">
+          <label for="">Material del Producto</label>
           <input type="checkbox" name="materiales[]" id="" value="Plastico"> Plástico
           <input type="checkbox" name="materiales[]" id="" value="Metal"> Metal
           <input type="checkbox" name="materiales[]" id="" value="Madera"> Madera
           <input type="checkbox" name="materiales[]" id="" value="Vidrio"> Vidrio
           <input type="checkbox" name="materiales[]" id="" value="Textil"> Textil
         </div>
-         <label for="descripcion" class="label-descripcion">Descripción</label>
+        <div class="descripcion">
+           <label for="descripcion" class="label-descripcion">Descripción</label>
           <textarea name="descripcion" id="descripcion" class="input-descripcion" maxlength="1000"></textarea>
           <button type="submit" class="btn-guardar">Guardar Producto</button>
+        </div>
+        
        </form>
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>  
  <script src="js/validar.js"></script>    
