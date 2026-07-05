@@ -70,7 +70,7 @@ $monedas = $pdo->query("SELECT id_moneda,tipo_moneda FROM monedas")
         
       
         <div id="materiales" class="materiales">
-          <label for="">Material del Producto</label>
+          <label for="" class="material">Material del Producto</label>
           <input type="checkbox" name="materiales[]" id="" value="Plastico"> Plástico
           <input type="checkbox" name="materiales[]" id="" value="Metal"> Metal
           <input type="checkbox" name="materiales[]" id="" value="Madera"> Madera
