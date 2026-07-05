@@ -11,7 +11,7 @@ $("#formProducto").on("submit", function (e) {
     '#materiales input[type="checkbox"]:checked',
   ).length;
 
-  const letrasNumeros = /^[A-Za-z0-9]{5,15}$/;
+  const letrasNumeros =/^(?=.*[A-Za-z])(?=.*\d)[A-Za-z0-9]{5,15}$/;
   const patronPrecio = /^\d+(\.\d{1,2})?$/;
 
   if (
