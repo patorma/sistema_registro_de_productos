@@ -25,7 +25,7 @@ $monedas = $pdo->query("SELECT id_moneda,tipo_moneda FROM monedas")
        <form id="formProducto" class="insert" action="" method="post">
            <div id="resultado" class="resultado "></div>
            <label for="codigo_producto" class="form-label">Código</label>
-           <input type="text" name="codigo_producto2" class="codigo" id="codigo" maxlength="15">
+           <input type="text" name="codigo" class="codigo" id="codigo" maxlength="15">
           <label for="nombre_producto" class="form-label-nombre">Nombre</label>
           <input type="text" name="nombre_producto" class="nombre_producto" id="nombre_producto" maxlength="50">
               <label for="bodega_id" class="bodega">Bodega</label>

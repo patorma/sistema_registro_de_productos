@@ -35,6 +35,7 @@ CREATE TABLE  IF NOT EXISTS productos(
             	ON DELETE RESTRICT
 );
 
+SELECT id_producto FROM productos WHERE codigo_producto = 
 CREATE TABLE IF NOT EXISTS producto_bodega(
    id SERIAL PRIMARY KEY,
    bodega_id INTEGER NOT NULL,
@@ -58,3 +59,41 @@ INSERT INTO monedas (tipo_moneda) VALUES ('DOLAR'),
 										  ('PESO CHILENO'),
 										  ('PESO ARGENTINO'),
 										  ('DOLAR CANADIENSE');
+
+INSERT INTO bodegas (nombre_bodega) VALUES ('Bodega 1'),
+											('Bodega 2'),
+ 											('Bodega 3'),
+											('Bodega 4'),
+											('Bodega 5'),
+											('Bodega 6'),
+											('Bodega 7'),
+											('Bodega 8');
+
+INSERT INTO sucursales (nombre_sucursal,bodega_id) VALUES ('sucursal 1',1),
+ ('sucursal 2',1),
+('sucursal 3',8),
+('sucursal 4',7),
+ ('sucursal 5',7),
+ ('sucursal 6',7),
+('sucursal 7',6),
+ ('sucursal 8',5),
+('sucursal 9',4),
+('sucursal 10',3),
+ ('sucursal 11',2),
+('sucursal 12',8),
+('sucursal 13',7),
+ ('sucursal 14',3),
+('sucursal 15',4);
+
+select *from monedas;
+
+SELECT id_sucursal,nombre_sucursal FROM sucursales WHERE bodega_id =2;
+
+
+SELECT id_producto  FROM productos WHERE codigo_producto = 'PROD01K';
+
+SELECT * FROM productos;
+INSERT INTO productos (codigo_producto,nombre_producto,precio,descripcion,
+                       materiales_de_producto,moneda_id)
+			VALUES ('PROD01K','Set Comedor',1500,'Elegante el set de comedor de madera natural',
+			       ARRAY['Madera','Vidrio']::VARCHAR[],1);	
