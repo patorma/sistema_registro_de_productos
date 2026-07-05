@@ -35,23 +35,25 @@ CREATE TABLE  IF NOT EXISTS productos(
             	ON DELETE RESTRICT
 );
 
-SELECT id_producto FROM productos WHERE codigo_producto = 
-CREATE TABLE IF NOT EXISTS producto_bodega(
+
+CREATE TABLE IF NOT EXISTS producto_sucursal(
    id SERIAL PRIMARY KEY,
-   bodega_id INTEGER NOT NULL,
+   sucursal_id INTEGER NOT NULL,
    producto_id INTEGER NOT NULL,
 
-   CONSTRAINT fk_bodega
-        FOREIGN KEY (bodega_id)
-        REFERENCES bodegas(id_bodega)
+   CONSTRAINT fk_sucursal
+        FOREIGN KEY (sucursal_id)
+        REFERENCES sucursales(id_sucursal)
         ON DELETE CASCADE,--se elimina sus asociaciones pero no los productos
 	CONSTRAINT fk_producto
 	   FOREIGN KEY (producto_id)
 	   REFERENCES productos(id_producto)
-	    ON DELETE RESTRICT, --se elimina sus asociaciones pero no las bodegas
-	 CONSTRAINT unique_producto_bodega
-	    UNIQUE (bodega_id, producto_id)
+	    ON DELETE RESTRICT, --se elimina sus asociaciones pero no las sucursales
+	 CONSTRAINT unique_producto_sucursal
+	    UNIQUE (sucursal_id, producto_id)
 );
+
+select * from producto_sucursal;
 
 ALTER TABLE monedas ALTER COLUMN tipo_moneda TYPE VARCHAR(100);
 INSERT INTO monedas (tipo_moneda) VALUES ('DOLAR'),
@@ -93,7 +95,21 @@ SELECT id_sucursal,nombre_sucursal FROM sucursales WHERE bodega_id =2;
 SELECT id_producto  FROM productos WHERE codigo_producto = 'PROD01K';
 
 SELECT * FROM productos;
+
+DELETE FROM productos;
 INSERT INTO productos (codigo_producto,nombre_producto,precio,descripcion,
                        materiales_de_producto,moneda_id)
 			VALUES ('PROD01K','Set Comedor',1500,'Elegante el set de comedor de madera natural',
 			       ARRAY['Madera','Vidrio']::VARCHAR[],1);	
+
+--se ve la lista de productos asociados a sucursales y a las bodegas que pertenecen dichas sucursales
+SELECT (p.codigo_producto) as cod_prod,(p.nombre_producto) as producto , (p.precio) as precio,
+       (p.descripcion) as descrip, (p.materiales_de_producto) as material,
+	    (m.tipo_moneda) as moneda ,(s.nombre_sucursal) as sucursal,(b.nombre_bodega) as bodega
+
+FROM monedas m 	INNER JOIN productos p  ON(m.id_moneda = p.moneda_id)
+INNER JOIN producto_sucursal pr_suc ON(p.id_producto = pr_suc.producto_id)
+INNER JOIN sucursales s ON(pr_suc.sucursal_id = s.id_sucursal)
+INNER JOIN bodegas b ON(s.bodega_id = b.id_bodega);
+
+				   

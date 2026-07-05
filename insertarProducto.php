@@ -36,12 +36,12 @@ try {
     // Luego se obtiene el id del  último registro insertado
      $idProducto = $registro->setDato($sql,$params);
      
-      // con el id del producto más el id de la bodega id obtenida
-    //en la linea de código anterior se inserta esos datos en la tabla
-    //intermedia de producto_bodega
-    $sql2 = "INSERT INTO producto_bodega (bodega_id ,producto_id)
+      // con el id del producto más el id de la sucursal, id obtenida
+    //en la linea de código anterior, se inserta esos datos en la tabla
+    //intermedia de producto_sucrsal
+    $sql2 = "INSERT INTO producto_sucursal (sucursal_id ,producto_id)
              VALUES(?,?)";
-    $registro->setDato($sql2,[$bodega_id,$idProducto]);
+    $registro->setDato($sql2,[$sucursal_id,$idProducto]);
       echo json_encode([
         "estado" => "ok",
         "mensaje" => "Ptroducto registrado correctamente"
