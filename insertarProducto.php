@@ -22,7 +22,7 @@ try {
     $sucursal_id = $_POST['sucursal_id'];
 
     if(strlen($codigo_producto) < 5 || strlen($nombre_producto) <2 || $precio <= 0 ||  strlen($descripcion) < 10 ||  count($materiales) < 2 || !$moneda_id || !$bodega_id || !$sucursal_id){
-        throw new Exception("Datos inválidos.");
+        throw new Exception("Huno un error en los datos ingresados.");
     }
 
     // primero se inserta en la tabla productos

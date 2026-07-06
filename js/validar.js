@@ -7,6 +7,9 @@ $("#formProducto").on("submit", function (e) {
   const nombre = $("#nombre_producto").val().trim();
   const precio = $("#precio").val().trim();
   const descripcion = $("#descripcion").val().trim();
+  const moneda = $("#moneda_id").val().trim();
+  const bodega = $("#bodega_id").val().trim();
+  const sucursal = $("#sucursal_id").val().trim();
   const materialesSeleccionados = $(
     '#materiales input[type="checkbox"]:checked',
   ).length;
@@ -14,15 +17,29 @@ $("#formProducto").on("submit", function (e) {
   const letrasNumeros =/^(?=.*[A-Za-z])(?=.*\d)[A-Za-z0-9]{5,15}$/;
   const patronPrecio = /^\d+(\.\d{1,2})?$/;
 
-  if (
-    codigo_producto === "" ||
-    nombre === "" ||
-    precio === "" ||
-    descripcion === ""
-  ) {
-    alert("Todos los campos son obligatorios.");
-    hasError = true;
-  } else if (!letrasNumeros.test(codigo_producto)) {
+  if(codigo_producto === ""){
+    alert("El código del producto no puede estar en blanco.")
+      hasError = true;
+  } else if (nombre == ""){
+       alert("El nombre del producto no puede estar en blanco.")
+         hasError = true;
+  } else if(  precio === ""){
+      alert('El precio del producto no puede estar en blanco.')
+        hasError = true;
+  } else if(descripcion == ""){
+    alert("La descripción del producto no puede estar en blanco.")
+      hasError = true;
+  } else if(moneda == ""){
+    alert("Debe seleccionar una moneda para el producto.")
+     hasError = true;
+  } else if(bodega == ""){
+    alert("Debe seleccionar una bodega")
+     hasError = true;
+  } else if (sucursal == ""){
+    alert("Debe seleccionar una sucursal para la bodega seleccionada")
+     hasError = true;
+  }
+ else if (!letrasNumeros.test(codigo_producto)) {
     alert(
       "El código debe tener entre 5 y 15 caracteres. Además tener letras y números",
     );
@@ -52,7 +69,7 @@ $("#formProducto").on("submit", function (e) {
       if (response.includes("existe")) {
        
         alert(
-          "El código del producto ya existe. Por favor, elija otro código.",
+          "El código del producto ya esta registrado.",
         );
       } else {
         $.ajax({
@@ -67,10 +84,7 @@ $("#formProducto").on("submit", function (e) {
             } else {
                 alert(response.mensaje)
             }
-            //$("#resultado").html(response);
-           
-            // alert("Producto creado correctamente");
-            // window.location.href = "http://localhost:8005/index.php";
+          
           },
           error: function (xhr, status, error) {
             console.log("Error AJAX:", error);

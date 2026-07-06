@@ -58,3 +58,7 @@ Pasos a seguir para probar la interface:
 5. Una vez que se visualize el formulario de registro de productos, sedebe  empezar a probar 
 con registrar datos y revisar las validaciones correspondientes. Cualqyuier duda revisar comentarios
 en el codigo o los commit del sistema.
+
+6. Las validaciones van de verificar que se ingrese los datos y no esten vacuios a 
+validaciopn especificas que son declaradas en el docuymento de requisitos de la prueba 
+técnica.
