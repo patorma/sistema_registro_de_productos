@@ -1,0 +1,60 @@
+            Sistema de registro de productos
+--------------------------------------------------------------
+Este es el desarrolloo de una interface de registro de productos que fue construido con los
+lenguajes de programacion:  PHP y JavaScript además se trabajó con jQuery y Ajax. Para la base de datos
+se utilizó Postgresql. De lo anterior se hace el supuesto del registro de bodegas y sucursales al sistema
+es decir se ingresaron los datos de estas entidades previamente a la base de datos (ver carpeta SQL). 
+
+
+Descripción
+
+Este sistema permite mediante un formulario ingresar los datos de un producto los cuales son:
+
+1. Código de producto: Es alfanímerico 
+2. Nombre de producto.
+3. Bodega
+4. Sucursal
+5. Moneda
+6. Precio
+7. Material de producto
+8. Descripción
+
+Se creó una tabla intermedia llamada producto sucursal que es la relación
+N:M de producto y sucursal. Lo anterior se puede apreciar al revisar el script de 
+la carpeta SQL ya que una sucrsal puede tener muchos productos y un productopuede estar 
+en varias sucursales. Además haciendo inner join se puede ver a que bodega pertenece.
+
+Tecnologías utilizadas
+
+. PHP Versión 8.4.1
+. JQuery 3.6.0
+. PostgreSQL Versión 16
+. AJAX
+
+Ejecución del sistema :
+
+Nota: Previamente se debe tener instalado git y
+PHP (version 8 idealmente) localmente. Además algún entorno de desarrollo como Laragon o Xamp y la base de datos
+Postgrsql. Postgrsql debe ser su version 16 ya que este sistema se conecta a esta Versión
+   de base de datos y si no es esta version puede haber problemas con ciertas funciones.
+
+Pasos a seguir para probar la interface:
+
+1. Clonar el reposito con git clone del repositorio:
+   https://github.com/patorma/sistema_registro_de_productos.git
+
+2. Revisar log del proyecto con git log para ver que se encuentra en la rama main
+
+3. Revisar la carpeta SQL donde esta el archivo sql para cerar las tablas del sistema.
+  Muy importante ver el codigo de conexion de la carpeta config el archivo
+  conectar.php para mantener o modificar los datos de conexion segun se requiera.
+  No olvidar crear la bd previamente en postgrsql para no tener problemas de ejecución.
+
+4. Para ejecutar el sistema probar con laragon , Xamp  o cualquier entorno de desarrollo
+   a su gusto según el sistema operativo. Si no se tiene entorno de desarrolo instalado
+   ejecutar el comando Para probar el sistema ejecutar en la raíz del proyecto en la consola el siguiente comando:
+    php -S localhost:numero_puerto en la consola de la raiz del proyecto para ver la ionterface.
+
+5. Una vez que se visualize el formulario de registro de productos, sedebe  empezar a probar 
+con registrar datos y revisar las validaciones correspondientes. Cualqyuier duda revisar comentarios
+en el codigo o los commit del sistema.

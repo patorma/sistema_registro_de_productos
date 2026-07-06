@@ -6,8 +6,7 @@ $registro = new Datos();
 $pdo = $registro->conectar();
 $monedas = $pdo->query("SELECT id_moneda,tipo_moneda FROM monedas")
                 ->fetchAll(PDO::FETCH_ASSOC);
-// $bodegas = $pdo->query("SELECT id_bodega,nombre_bodega FROM bodegas")
-//                 ->fetchAll(PDO::FETCH_ASSOC);
+
 ?>
 
 <!DOCTYPE html>
@@ -21,7 +20,7 @@ $monedas = $pdo->query("SELECT id_moneda,tipo_moneda FROM monedas")
 <body>
     
        <form id="formProducto" class="insert" action="" method="post">
-        <div class="h1">
+        <div class="grupo_titulo">
           <h1 class="titulo1">Formulario de producto</h1>
         </div>
            <div id="resultado" class="resultado "></div>
