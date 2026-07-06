@@ -96,7 +96,7 @@ SELECT id_producto  FROM productos WHERE codigo_producto = 'PROD01K';
 
 SELECT * FROM productos;
 
-DELETE FROM productos;
+
 INSERT INTO productos (codigo_producto,nombre_producto,precio,descripcion,
                        materiales_de_producto,moneda_id)
 			VALUES ('PROD01K','Set Comedor',1500,'Elegante el set de comedor de madera natural',
