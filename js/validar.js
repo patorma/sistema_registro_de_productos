@@ -50,7 +50,7 @@ $("#formProducto").on("submit", function (e) {
     success: function (response) {
       $("#resultado").html(response);
       if (response.includes("existe")) {
-        console.log(response);
+       
         alert(
           "El código del producto ya existe. Por favor, elija otro código.",
         );
